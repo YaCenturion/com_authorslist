@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metadata>
+	<layout title="COM_AUTHORSLIST_AUTHORS_VIEW_DEFAULT_TITLE" option="COM_AUTHORSLIST_AUTHORS_VIEW_DEFAULT_OPTION">
+		<message>
+			<![CDATA[COM_AUTHORSLIST_AUTHORS_VIEW_DEFAULT_DESC]]>
+		</message>
+	</layout>
+
+	<!-- No "request" fields on purpose: this view always shows publications from
+	     every author (author.id = 0) and takes no id, so it can serve as the
+	     MenuRules base ("parent") menu item for every individual author page. -->
+</metadata>

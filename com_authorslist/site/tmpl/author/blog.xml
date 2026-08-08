@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metadata>
+	<layout title="COM_AUTHORSLIST_AUTHOR_VIEW_BLOG_TITLE" option="COM_AUTHORSLIST_AUTHOR_VIEW_BLOG_OPTION">
+		<message>
+			<![CDATA[COM_AUTHORSLIST_AUTHOR_VIEW_BLOG_DESC]]>
+		</message>
+	</layout>
+
+	<!-- Add fields to the request variables for the layout. -->
+	<fields name="request">
+		<fieldset name="request">
+			<field
+				name="id"
+				type="number"
+				label="COM_AUTHORSLIST_FIELD_AUTHOR_ID_LABEL"
+				default="0"
+			/>
+		</fieldset>
+	</fields>
+
+	<!-- Add fields to the parameters object for the layout. -->
+	<fields name="params">
+		<fieldset name="blog" label="COM_AUTHORSLIST_BLOG_OPTIONS_FIELDSET_LABEL">
+			<field
+				name="num_leading_articles"
+				type="number"
+				label="JGLOBAL_NUM_LEADING_ARTICLES_LABEL"
+				filter="integer"
+				validate="number"
+				min="0"
+				useglobal="true"
+			/>
+
+			<field
+				name="num_intro_articles"
+				type="number"
+				label="JGLOBAL_NUM_INTRO_ARTICLES_LABEL"
+				filter="integer"
+				validate="number"
+				min="0"
+				useglobal="true"
+			/>
+
+			<field
+				name="num_columns"
+				type="number"
+				label="JGLOBAL_NUM_COLUMNS_LABEL"
+				filter="integer"
+				validate="number"
+				min="1"
+				useglobal="true"
+			/>
+
+			<field
+				name="multi_column_order"
+				type="list"
+				label="JGLOBAL_MULTI_COLUMN_ORDER_LABEL"
+				useglobal="true"
+				class="form-select-color-state"
+				validate="options"
+				>
+				<option value="0">JGLOBAL_BLOG_DOWN_OPTION</option>
+				<option value="1">JGLOBAL_BLOG_ACROSS_OPTION</option>
+			</field>
+
+			<field
+				name="num_links"
+				type="number"
+				label="JGLOBAL_NUM_LINKS_LABEL"
+				filter="integer"
+				validate="number"
+				min="0"
+				useglobal="true"
+			/>
+
+			<field
+				name="show_title"
+				type="list"
+				label="JGLOBAL_SHOW_TITLE_LABEL"
+				useglobal="true"
+				class="form-select-color-state"
+				validate="options"
+				>
+				<option value="0">JHIDE</option>
+				<option value="1">JSHOW</option>
+			</field>
+
+			<field
+				name="link_titles"
+				type="list"
+				label="JGLOBAL_LINKED_TITLES_LABEL"
+				useglobal="true"
+				class="form-select-color-state"
+				validate="options"
+				>
+				<option value="0">JNO</option>
+				<option value="1">JYES</option>
+			</field>
+
+			<field
+				name="show_intro"
+				type="list"
+				label="JGLOBAL_SHOW_INTRO_LABEL"
+				useglobal="true"
+				class="form-select-color-state"
+				validate="options"
+				>
+				<option value="0">JHIDE</option>
+				<option value="1">JSHOW</option>
+			</field>
+
+			<field
+				name="show_blog_category"
+				type="list"
+				label="JGLOBAL_SHOW_CATEGORY_LABEL"
+				useglobal="true"
+				class="form-select-color-state"
+				validate="options"
+				>
+				<option value="0">JHIDE</option>
+				<option value="1">JSHOW</option>
+			</field>
+
+			<field
+				name="show_publish_date"
+				type="list"
+				label="JGLOBAL_SHOW_PUBLISH_DATE_LABEL"
+				useglobal="true"
+				class="form-select-color-state"
+				validate="options"
+				>
+				<option value="0">JHIDE</option>
+				<option value="1">JSHOW</option>
+			</field>
+
+			<field
+				name="show_item_hits"
+				type="list"
+				label="JGLOBAL_SHOW_HITS_LABEL"
+				useglobal="true"
+				class="form-select-color-state"
+				validate="options"
+				>
+				<option value="0">JHIDE</option>
+				<option value="1">JSHOW</option>
+			</field>
+
+			<field
+				name="show_readmore"
+				type="list"
+				label="JGLOBAL_SHOW_READMORE_LABEL"
+				useglobal="true"
+				class="form-select-color-state"
+				validate="options"
+				>
+				<option value="0">JHIDE</option>
+				<option value="1">JSHOW</option>
+			</field>
+
+			<field
+				name="show_readmore_title"
+				type="list"
+				label="JGLOBAL_SHOW_READMORE_TITLE_LABEL"
+				useglobal="true"
+				class="form-select-color-state"
+				validate="options"
+				>
+				<option value="0">JHIDE</option>
+				<option value="1">JSHOW</option>
+			</field>
+
+			<field
+				name="readmore_limit"
+				type="number"
+				label="JGLOBAL_SHOW_READMORE_LIMIT_LABEL"
+				description="JGLOBAL_SHOW_READMORE_LIMIT_DESC"
+				filter="integer"
+				validate="number"
+				min="1"
+				useglobal="true"
+			/>
+		</fieldset>
+	</fields>
+</metadata>

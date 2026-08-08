@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="component" method="upgrade">
+	<name>com_authorslist</name>
+	<author>Boris Drozdovsky</author>
+	<creationDate>2026-08</creationDate>
+	<copyright>(C) 2026 Boris Drozdovsky. All rights reserved.</copyright>
+	<license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+	<authorEmail>boris.drozdovsky@gmail.com</authorEmail>
+	<authorUrl></authorUrl>
+	<version>1.0.0</version>
+	<description>COM_AUTHORSLIST_XML_DESCRIPTION</description>
+	<namespace path="src">Drozdovsky\Component\Authorslist</namespace>
+
+	<install>
+		<sql>
+			<file driver="mysql" charset="utf8">sql/install.mysql.utf8.sql</file>
+		</sql>
+	</install>
+	<uninstall>
+		<sql>
+			<file driver="mysql" charset="utf8">sql/uninstall.mysql.utf8.sql</file>
+		</sql>
+	</uninstall>
+	<update>
+		<schemas>
+			<schemapath type="mysql">sql/updates/mysql</schemapath>
+		</schemas>
+	</update>
+
+	<files folder="site">
+		<folder>src</folder>
+		<folder>layouts</folder>
+		<folder>tmpl</folder>
+	</files>
+	<languages folder="site">
+		<language tag="en-GB">language/en-GB/com_authorslist.ini</language>
+		<language tag="ru-RU">language/ru-RU/com_authorslist.ini</language>
+	</languages>
+
+	<media destination="com_authorslist" folder="media">
+		<folder>css</folder>
+	</media>
+
+	<administration>
+		<menu img="class:users" link="option=com_authorslist">COM_AUTHORSLIST</menu>
+		<submenu>
+			<menu link="option=com_authorslist&amp;view=authors" img="class:users">COM_AUTHORSLIST_AUTHORS</menu>
+		</submenu>
+		<files folder="admin">
+			<filename>access.xml</filename>
+			<filename>config.xml</filename>
+			<folder>forms</folder>
+			<folder>services</folder>
+			<folder>sql</folder>
+			<folder>src</folder>
+			<folder>tmpl</folder>
+		</files>
+		<languages folder="admin">
+			<language tag="en-GB">language/en-GB/com_authorslist.ini</language>
+			<language tag="en-GB">language/en-GB/com_authorslist.sys.ini</language>
+			<language tag="ru-RU">language/ru-RU/com_authorslist.ini</language>
+			<language tag="ru-RU">language/ru-RU/com_authorslist.sys.ini</language>
+		</languages>
+	</administration>
+</extension>

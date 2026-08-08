@@ -1,0 +1,8 @@
+# Keep line endings stable across platforms: LF in the repository and in working copies.
+* text=auto eol=lf
+
+# Binary assets must never be converted.
+*.png binary
+*.jpg binary
+*.gif binary
+*.zip binary

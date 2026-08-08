@@ -1,0 +1,60 @@
+/**
+ * @package     Joomla.Site
+ * @subpackage  com_authorslist
+ *
+ * @copyright   (C) 2026 Boris Drozdovsky. All rights reserved.
+ * @license     GNU General Public License version 2 or later; see LICENSE.txt
+ *
+ * Carries over only what the legacy component's authorlist.css contributed
+ * beyond what Bootstrap 5 / Cassiopeia already provide.
+ */
+
+.alTable td,
+.alTable th {
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--bs-border-color, #dee2e6);
+    vertical-align: middle;
+}
+
+.alTable .list-date,
+.alTable .list-hits {
+    text-align: center;
+    white-space: nowrap;
+}
+
+.authorslist-image {
+    max-width: 200px;
+    height: auto;
+}
+
+/* Blog layout: intro image floats, carried over from the legacy component. */
+#alBlog .img-intro-left {
+    float: left;
+    margin: 0 1rem 1rem 0;
+}
+
+#alBlog .img-intro-right {
+    float: right;
+    margin: 0 0 1rem 1rem;
+}
+
+#alBlog .img-intro-left img,
+#alBlog .img-intro-right img {
+    max-width: 200px;
+    height: auto;
+}
+
+#alBlog .items-leading,
+#alBlog .items-row {
+    margin-bottom: 1.5rem;
+}
+
+#alBlog .item {
+    margin-bottom: 1.5rem;
+}
+
+#alBlog .items-row::after {
+    content: "";
+    display: block;
+    clear: both;
+}

@@ -1,0 +1,14 @@
+# Installable packages built from the sources
+*.zip
+
+# Helpers belonging to the local migration sandbox, not to the extension
+_build_zip.php
+_x_*
+tpl_rladoga/
+
+# Editors and OS noise
+.idea/
+.vscode/
+*.swp
+Thumbs.db
+.DS_Store

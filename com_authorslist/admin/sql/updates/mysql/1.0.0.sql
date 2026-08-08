@@ -1,0 +1,5 @@
+--
+-- Baseline schema, installed by install.mysql.utf8.sql on first install.
+-- This file exists so that future upgrades (1.0.1, 1.1.0, ...) have a
+-- populated #__schemas baseline to diff against.
+--

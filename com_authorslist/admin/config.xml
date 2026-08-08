@@ -1,0 +1,373 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config>
+	<fieldset
+		name="component"
+		label="COM_AUTHORSLIST_CONFIG_FIELDSET_LABEL"
+		description="COM_AUTHORSLIST_CONFIG_FIELDSET_DESC"
+		>
+		<field
+			name="list_limit"
+			type="list"
+			label="JGLOBAL_LIST_LIMIT"
+			default="20"
+			validate="options"
+			>
+			<option value="5">J5</option>
+			<option value="10">J10</option>
+			<option value="15">J15</option>
+			<option value="20">J20</option>
+			<option value="25">J25</option>
+			<option value="30">J30</option>
+			<option value="50">J50</option>
+			<option value="100">J100</option>
+			<option value="0">JALL</option>
+		</field>
+
+		<field
+			name="image_thumb_width"
+			type="number"
+			label="COM_AUTHORSLIST_CONFIG_IMAGE_THUMB_WIDTH_LABEL"
+			description="COM_AUTHORSLIST_CONFIG_IMAGE_THUMB_WIDTH_DESC"
+			default="100"
+			filter="integer"
+		/>
+
+		<field
+			name="show_email"
+			type="radio"
+			layout="joomla.form.field.radio.switcher"
+			label="COM_AUTHORSLIST_CONFIG_SHOW_EMAIL_LABEL"
+			description="COM_AUTHORSLIST_CONFIG_SHOW_EMAIL_DESC"
+			default="0"
+			>
+			<option value="0">JHIDE</option>
+			<option value="1">JSHOW</option>
+		</field>
+	</fieldset>
+
+	<fieldset
+		name="site_display"
+		label="COM_AUTHORSLIST_CONFIG_SITE_DISPLAY_FIELDSET_LABEL"
+		description="COM_AUTHORSLIST_CONFIG_SITE_DISPLAY_FIELDSET_DESC"
+		>
+		<field
+			name="show_author_select"
+			type="radio"
+			layout="joomla.form.field.radio.switcher"
+			label="COM_AUTHORSLIST_CONFIG_SHOW_AUTHOR_SELECT_LABEL"
+			default="1"
+			>
+			<option value="0">JHIDE</option>
+			<option value="1">JSHOW</option>
+		</field>
+
+		<field
+			name="show_author_image"
+			type="radio"
+			layout="joomla.form.field.radio.switcher"
+			label="COM_AUTHORSLIST_CONFIG_SHOW_AUTHOR_IMAGE_LABEL"
+			default="1"
+			>
+			<option value="0">JHIDE</option>
+			<option value="1">JSHOW</option>
+		</field>
+
+		<field
+			name="show_author_name"
+			type="radio"
+			layout="joomla.form.field.radio.switcher"
+			label="COM_AUTHORSLIST_CONFIG_SHOW_AUTHOR_NAME_LABEL"
+			default="1"
+			>
+			<option value="0">JHIDE</option>
+			<option value="1">JSHOW</option>
+		</field>
+
+		<field
+			name="show_author_description"
+			type="radio"
+			layout="joomla.form.field.radio.switcher"
+			label="COM_AUTHORSLIST_CONFIG_SHOW_AUTHOR_DESCRIPTION_LABEL"
+			default="0"
+			>
+			<option value="0">JHIDE</option>
+			<option value="1">JSHOW</option>
+		</field>
+
+		<field
+			name="display_num"
+			type="number"
+			label="JGLOBAL_DISPLAY_NUM"
+			default="20"
+			filter="integer"
+		/>
+
+		<field
+			name="filter_field"
+			type="radio"
+			layout="joomla.form.field.radio.switcher"
+			label="COM_AUTHORSLIST_CONFIG_FILTER_FIELD_LABEL"
+			default="1"
+			>
+			<option value="0">JHIDE</option>
+			<option value="1">JSHOW</option>
+		</field>
+
+		<field
+			name="show_headings"
+			type="radio"
+			layout="joomla.form.field.radio.switcher"
+			label="COM_AUTHORSLIST_CONFIG_SHOW_HEADINGS_LABEL"
+			default="1"
+			>
+			<option value="0">JHIDE</option>
+			<option value="1">JSHOW</option>
+		</field>
+
+		<field
+			name="list_show_date"
+			type="list"
+			label="COM_AUTHORSLIST_CONFIG_LIST_SHOW_DATE_LABEL"
+			default="published"
+			validate="options"
+			>
+			<option value="none">JNONE</option>
+			<option value="created">COM_AUTHORSLIST_CONFIG_DATE_CREATED</option>
+			<option value="modified">COM_AUTHORSLIST_CONFIG_DATE_MODIFIED</option>
+			<option value="published">COM_AUTHORSLIST_CONFIG_DATE_PUBLISHED</option>
+		</field>
+
+		<field
+			name="date_format"
+			type="text"
+			label="COM_AUTHORSLIST_CONFIG_DATE_FORMAT_LABEL"
+			description="COM_AUTHORSLIST_CONFIG_DATE_FORMAT_DESC"
+			default="d-m-y"
+		/>
+
+		<field
+			name="list_show_hits"
+			type="radio"
+			layout="joomla.form.field.radio.switcher"
+			label="COM_AUTHORSLIST_CONFIG_LIST_SHOW_HITS_LABEL"
+			default="1"
+			>
+			<option value="0">JHIDE</option>
+			<option value="1">JSHOW</option>
+		</field>
+
+		<field
+			name="list_show_category"
+			type="radio"
+			layout="joomla.form.field.radio.switcher"
+			label="COM_AUTHORSLIST_CONFIG_LIST_SHOW_CATEGORY_LABEL"
+			default="0"
+			>
+			<option value="0">JHIDE</option>
+			<option value="1">JSHOW</option>
+		</field>
+
+		<field
+			name="link_category"
+			type="radio"
+			layout="joomla.form.field.radio.switcher"
+			label="COM_AUTHORSLIST_CONFIG_LINK_CATEGORY_LABEL"
+			default="0"
+			>
+			<option value="0">JHIDE</option>
+			<option value="1">JSHOW</option>
+		</field>
+
+		<field
+			name="show_pagination"
+			type="list"
+			label="COM_AUTHORSLIST_CONFIG_SHOW_PAGINATION_LABEL"
+			default="2"
+			validate="options"
+			>
+			<option value="0">JHIDE</option>
+			<option value="1">JSHOW</option>
+			<option value="2">JGLOBAL_AUTO</option>
+		</field>
+
+		<field
+			name="show_pagination_results"
+			type="radio"
+			layout="joomla.form.field.radio.switcher"
+			label="COM_AUTHORSLIST_CONFIG_SHOW_PAGINATION_RESULTS_LABEL"
+			default="1"
+			>
+			<option value="0">JHIDE</option>
+			<option value="1">JSHOW</option>
+		</field>
+
+		<field
+			name="show_pagination_limit"
+			type="radio"
+			layout="joomla.form.field.radio.switcher"
+			label="COM_AUTHORSLIST_CONFIG_SHOW_PAGINATION_LIMIT_LABEL"
+			default="1"
+			>
+			<option value="0">JHIDE</option>
+			<option value="1">JSHOW</option>
+		</field>
+	</fieldset>
+
+	<fieldset
+		name="blog_display"
+		label="COM_AUTHORSLIST_CONFIG_BLOG_FIELDSET_LABEL"
+		description="COM_AUTHORSLIST_CONFIG_BLOG_FIELDSET_DESC"
+		>
+		<field
+			name="num_leading_articles"
+			type="number"
+			label="JGLOBAL_NUM_LEADING_ARTICLES_LABEL"
+			default="0"
+			filter="integer"
+		/>
+
+		<field
+			name="num_intro_articles"
+			type="number"
+			label="JGLOBAL_NUM_INTRO_ARTICLES_LABEL"
+			default="20"
+			filter="integer"
+		/>
+
+		<field
+			name="num_columns"
+			type="number"
+			label="JGLOBAL_NUM_COLUMNS_LABEL"
+			default="1"
+			filter="integer"
+		/>
+
+		<field
+			name="num_links"
+			type="number"
+			label="JGLOBAL_NUM_LINKS_LABEL"
+			default="0"
+			filter="integer"
+		/>
+
+		<field
+			name="multi_column_order"
+			type="radio"
+			layout="joomla.form.field.radio.switcher"
+			label="JGLOBAL_MULTI_COLUMN_ORDER_LABEL"
+			default="0"
+			>
+			<option value="0">JGLOBAL_BLOG_DOWN_OPTION</option>
+			<option value="1">JGLOBAL_BLOG_ACROSS_OPTION</option>
+		</field>
+
+		<field
+			name="show_title"
+			type="radio"
+			layout="joomla.form.field.radio.switcher"
+			label="JGLOBAL_SHOW_TITLE_LABEL"
+			default="1"
+			>
+			<option value="0">JHIDE</option>
+			<option value="1">JSHOW</option>
+		</field>
+
+		<field
+			name="link_titles"
+			type="radio"
+			layout="joomla.form.field.radio.switcher"
+			label="JGLOBAL_LINKED_TITLES_LABEL"
+			default="1"
+			>
+			<option value="0">JHIDE</option>
+			<option value="1">JSHOW</option>
+		</field>
+
+		<field
+			name="show_intro"
+			type="radio"
+			layout="joomla.form.field.radio.switcher"
+			label="JGLOBAL_SHOW_INTRO_LABEL"
+			default="1"
+			>
+			<option value="0">JHIDE</option>
+			<option value="1">JSHOW</option>
+		</field>
+
+		<field
+			name="show_blog_category"
+			type="radio"
+			layout="joomla.form.field.radio.switcher"
+			label="JGLOBAL_SHOW_CATEGORY_LABEL"
+			default="0"
+			>
+			<option value="0">JHIDE</option>
+			<option value="1">JSHOW</option>
+		</field>
+
+		<field
+			name="show_publish_date"
+			type="radio"
+			layout="joomla.form.field.radio.switcher"
+			label="JGLOBAL_SHOW_PUBLISH_DATE_LABEL"
+			default="0"
+			>
+			<option value="0">JHIDE</option>
+			<option value="1">JSHOW</option>
+		</field>
+
+		<field
+			name="show_item_hits"
+			type="radio"
+			layout="joomla.form.field.radio.switcher"
+			label="JGLOBAL_SHOW_HITS_LABEL"
+			default="0"
+			>
+			<option value="0">JHIDE</option>
+			<option value="1">JSHOW</option>
+		</field>
+
+		<field
+			name="show_readmore"
+			type="radio"
+			layout="joomla.form.field.radio.switcher"
+			label="JGLOBAL_SHOW_READMORE_LABEL"
+			default="1"
+			>
+			<option value="0">JHIDE</option>
+			<option value="1">JSHOW</option>
+		</field>
+
+		<field
+			name="show_readmore_title"
+			type="radio"
+			layout="joomla.form.field.radio.switcher"
+			label="JGLOBAL_SHOW_READMORE_TITLE_LABEL"
+			default="0"
+			>
+			<option value="0">JHIDE</option>
+			<option value="1">JSHOW</option>
+		</field>
+
+		<field
+			name="readmore_limit"
+			type="number"
+			label="JGLOBAL_SHOW_READMORE_LIMIT_LABEL"
+			description="JGLOBAL_SHOW_READMORE_LIMIT_DESC"
+			default="1"
+			filter="integer"
+		/>
+	</fieldset>
+
+	<fieldset name="permissions" label="JCONFIG_PERMISSIONS_LABEL">
+		<field
+			name="rules"
+			type="rules"
+			label="JCONFIG_PERMISSIONS_LABEL"
+			validate="rules"
+			filter="rules"
+			component="com_authorslist"
+			section="component"
+		/>
+	</fieldset>
+</config>
