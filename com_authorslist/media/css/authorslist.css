@@ -18,8 +18,13 @@
 
 .alTable .list-date,
 .alTable .list-hits {
-    text-align: center;
+    text-align: start;
     white-space: nowrap;
+}
+
+.filters .display-limit-lbl,
+.filters .filter-search-lbl {
+    display: block;
 }
 
 .authorslist-image {

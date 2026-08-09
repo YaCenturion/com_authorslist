@@ -71,8 +71,8 @@ $dateFormat   = $params->get('date_format', 'd-m-y');
             <?php endif; ?>
 
             <?php if ($params->get('show_pagination_limit', 1)) : ?>
-                <div class="display-limit">
-                    <label for="limit" class="visually-hidden">
+                <div class="display-limit ms-auto">
+                    <label for="limit" class="display-limit-lbl">
                         <?php echo Text::_('JGLOBAL_DISPLAY_NUM'); ?>
                     </label>
                     <?php echo $pagination->getLimitBox(); ?>
