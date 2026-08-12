@@ -15,6 +15,7 @@ use Joomla\CMS\Access\Access;
 use Joomla\CMS\Event\Content\AfterDisplayEvent;
 use Joomla\CMS\Event\Content\ContentPrepareEvent;
 use Joomla\CMS\Factory;
+use Joomla\CMS\Language\Text;
 use Joomla\CMS\Plugin\CMSPlugin;
 use Joomla\CMS\Plugin\PluginHelper;
 use Joomla\CMS\Router\Route;
@@ -78,10 +79,14 @@ final class Authorslist extends CMSPlugin implements SubscriberInterface
      * Rewrites the article byline (created_by_alias / author) into a link to
      * the first mapped author's page, mirroring the legacy plugin's behaviour.
      *
-     * The core layout joomla/content/info_block/author.php prints
-     * $item->author (or $item->created_by_alias, if set) without escaping,
-     * so setting it to a ready-made anchor tag is the sanctioned way to make
-     * the byline a link.
+     * The core layout joomla/content/info_block/author.php and com_content's
+     * category/default_articles.php both print $item->author (or
+     * $item->created_by_alias, if set) without escaping, so setting it to a
+     * ready-made anchor tag is the sanctioned way to make the byline a link.
+     *
+     * This runs in listings as well as in the single article view -- see
+     * isBylineContext() -- because that is where the legacy plugin linked the
+     * byline too.
      *
      * @param   ContentPrepareEvent  $event  The event instance.
      *
@@ -91,7 +96,9 @@ final class Authorslist extends CMSPlugin implements SubscriberInterface
      */
     public function onContentPrepare(ContentPrepareEvent $event): void
     {
-        if (!$this->isEligible($event->getContext())) {
+        $context = $event->getContext();
+
+        if (!$this->isBylineContext($context)) {
             return;
         }
 
@@ -116,16 +123,29 @@ final class Authorslist extends CMSPlugin implements SubscriberInterface
             return;
         }
 
+        $this->loadLanguage();
+
         $author = $authors[0];
 
-        $link = Route::_(AuthorRouteHelper::getAuthorRoute((int) $author->id, $author->alias));
-        $name = htmlspecialchars($author->displayName, ENT_QUOTES, 'UTF-8');
+        $link  = Route::_(AuthorRouteHelper::getAuthorRoute((int) $author->id, $author->alias));
+        $name  = htmlspecialchars($author->displayName, ENT_QUOTES, 'UTF-8');
+        $title = htmlspecialchars(
+            Text::sprintf('PLG_CONTENT_AUTHORSLIST_TITLE_VIEW_AUTHOR', $author->displayName),
+            ENT_QUOTES,
+            'UTF-8'
+        );
 
-        $row->author            = '<a href="' . $link . '">' . $name . '</a>';
-        $this->bylineAuthorName = $author->displayName;
+        $row->author = '<a href="' . $link . '" title="' . $title . '">' . $name . '</a>';
 
-        if ((int) $this->params->get('meta_author', 0)) {
-            $this->getApplication()->getDocument()->setMetaData('author', $author->displayName);
+        // The author meta tag, and its repair in onBeforeCompileHead(), concern the
+        // single article view only: in a listing each item would overwrite the
+        // previous one's name and the last article on the page would win.
+        if ($this->isEligible($context)) {
+            $this->bylineAuthorName = $author->displayName;
+
+            if ((int) $this->params->get('meta_author', 0)) {
+                $this->getApplication()->getDocument()->setMetaData('author', $author->displayName);
+            }
         }
     }
 
@@ -243,6 +263,42 @@ final class Authorslist extends CMSPlugin implements SubscriberInterface
         }
 
         if ($input->getCmd('format', 'html') !== 'html') {
+            return false;
+        }
+
+        return true;
+    }
+
+    /**
+     * Guard for the byline rewrite: the site application, HTML output, and any
+     * com_content context.
+     *
+     * Deliberately wider than isEligible(): the byline is linked in listings
+     * too -- category list and blog, featured, archive -- because the legacy
+     * plg_content_authorlist did the same. It rewrote $row->author before its
+     * own view=article check, so every com_content listing that printed an
+     * author name printed a link.
+     *
+     * Non-HTML documents (feeds) are excluded: an anchor tag in a feed's author
+     * field is not markup the consumer can use.
+     *
+     * @param   string  $context  The event context.
+     *
+     * @return  boolean
+     *
+     * @since   1.0.0
+     */
+    private function isBylineContext(string $context): bool
+    {
+        if (!$this->getApplication()->isClient('site')) {
+            return false;
+        }
+
+        if (!str_starts_with($context, 'com_content.')) {
+            return false;
+        }
+
+        if ($this->getApplication()->getInput()->getCmd('format', 'html') !== 'html') {
             return false;
         }
 
